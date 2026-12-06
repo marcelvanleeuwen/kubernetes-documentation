@@ -3,7 +3,7 @@
 ### Before you begin:
 
 - A compatible Linux host. This guide uses Ubuntu Server 26.04 LTS.
-- 2GB or more RAM
+- 4GB or more RAM
 - 2 CPUs or more for control plane machines
 - Full network connectivity
 - Unique hostname, MAC address
