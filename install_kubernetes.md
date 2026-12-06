@@ -150,7 +150,7 @@ sudo containerd config dump | grep SystemdCgroup
 
 ### Add Kubernetes repository:
 
-This guide uses Kubernetes v1.36. If you use a different Kubernetes minor version, update the repository URL accordingly.
+This guide uses Kubernetes v1.37. If you use a different Kubernetes minor version, update the repository URL accordingly.
 <br>
 
 Add the repository. Adjust the version if necessary.
@@ -163,10 +163,10 @@ sudo apt-get install -y ca-certificates curl gpg
 sudo mkdir -p -m 755 /etc/apt/keyrings
 ```
 ```sh
-curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.36/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.37/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
 ```
 ```sh
-echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.36/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
+echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.37/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
 ```
 <br>
 
@@ -177,7 +177,7 @@ Verify that the Kubernetes repository was added successfully.
 cat /etc/apt/sources.list.d/kubernetes.list
 ```
 
-<i>example: deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.36/deb/ /</i>
+<i>example: deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.37/deb/ /</i>
 <br>
 
 Update the package index.
@@ -236,6 +236,8 @@ If you accidentally set KUBECONFIG as a regular user, you may get a permission e
 unset KUBECONFIG
 ```
 <br>
+
+Install Flannel by following the [Configure cluster networking](configure_cluster_networking.md#install-the-flannel-cni-plugin) guide, then continue with adding worker nodes.
 
 ### Add a worker node to the cluster:
 
