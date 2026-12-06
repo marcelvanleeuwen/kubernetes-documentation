@@ -1,17 +1,14 @@
 # Install Argo CD
-<br>
-Install Argo CD CLI on MacOS
-<br>
-<br>
+
+## Install the command-line tool
+
+On your Mac, run:
 
 ```sh
 brew install argocd
 ```
 
-<br>
-Install Argo CD on k8s cluster:
-<br>
-<br>
+## Install Argo CD in the cluster
 
 ```sh
 kubectl create namespace argocd
@@ -19,36 +16,30 @@ kubectl create namespace argocd
 ```sh
 kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
 ```
-<br>
-Kubectl port-forward can also be used to connect to the API server without exposing the service.
-<br>
-<br>
+
+## Connect to Argo CD
+
+Use port forwarding to connect from your computer without exposing the service on the network:
 
 ```sh
 kubectl port-forward svc/argocd-server -n argocd 8080:443
 ```
-<br>
-The initial password for the admin account is auto-generated and stored as clear text in the field password in a secret named argocd-initial-admin-secret in your Argo CD installation namespace. You can simply retrieve this password using the argocd CLI:
-<br>
-<br>
+
+Argo CD creates an initial password for the `admin` account. It is stored in the `argocd-initial-admin-secret` Secret in the `argocd` namespace. Show it with:
 
 ```sh
 argocd admin initial-password -n argocd
 ```
-<br>
 
-Login via the CLI:
-<br>
-<br>
+Log in from the terminal:
 
 ```sh
 argocd login localhost:8080 --insecure
 ```
-<br>
 
-Add repo:
-<br>
-<br>
+## Add a repository
+
+Replace the example repository address and key path with your own:
 
 ```sh
 argocd repo add git@github.com:repo/repo.git --ssh-private-key-path ~/.ssh/id_ed25519 --upsert

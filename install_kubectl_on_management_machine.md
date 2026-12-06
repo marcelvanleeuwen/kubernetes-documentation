@@ -1,9 +1,8 @@
-# Install kubectl on management machine:
-<br>
+# Install kubectl on management machine
 
-### MacOS:
+## Install kubectl on macOS
 
-This section describes how to install and configure kubectl on a macOS management machine.
+Run these commands on your Mac to install kubectl and check its version.
 
 ```sh
 brew install kubectl
@@ -11,27 +10,25 @@ brew install kubectl
 ```sh
 kubectl version --client
 ```
-<br>
-Check which shell you are using:
+
+## Set up your shell
+
+Check which shell you use:
 
 ```sh
 echo $SHELL
 ```
-<br>
 
-If you use zsh:
+If you use zsh, add command completion:
 
 ```sh
 echo 'source <(kubectl completion zsh)' >> ~/.zshrc
 source ~/.zshrc
 ```
-<br>
 
-Creates a k alias for kubectl.
-<br>
+Add `k` as a short name for `kubectl`:
 
 ```sh
 echo 'alias k=kubectl' >> ~/.zshrc
 source ~/.zshrc
 ```
-<br>

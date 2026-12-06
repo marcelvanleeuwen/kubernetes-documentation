@@ -1,65 +1,59 @@
 # Tips & Tricks
 
-### Change roles label:
+### Set a node role label
 
 ```sh
 kubectl label node k8s-worker node-role.kubernetes.io/worker=worker
 ```
-<br>
 
-### Command to add node. Execute this on the control plane.
+### Create a join command
+
+Run this on the control-plane node:
 
 ```sh
 kubeadm token create --print-join-command --ttl 0
 ```
 
-<i>Use output to add node. So execute this command on the node to add.</i>
-<br>
+Run the resulting command on the node you want to add.
 
-### Install HomeBrew
+### Install Homebrew
 
 ```sh
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
-<br>
 
 ```sh
 #Homebrew pad toevoegen (voor ARM Macs = Apple Silicon)
 eval "$(/opt/homebrew/bin/brew shellenv)"
 ```
-<br>
 
-### Add an alias to shorten the kubectl command
+### Add a kubectl alias
 
-add the folowing to ~/.zshrc
+Add this to `~/.zshrc`:
 
 ```sh
 alias k='kubectl'
 ```
-<br>
 
-#### Show ETCD options
+#### Show the etcd configuration
 
 ```sh
 sudo cat /etc/kubernetes/manifests/etcd.yaml
 ```
-<br>
 
-#### Show Kube-scheduler options
+#### Show the kube-scheduler configuration
 
 ```sh
 sudo cat /etc/kubernetes/manifests/kube-scheduler.yaml
 ```
-<br>
 
-#### Show Kube-controller options
+#### Show the kube-controller-manager configuration
 
 ```sh
-sudo cat /etc/kubernetes/manifests/kube-controller-manager.yaml 
+sudo cat /etc/kubernetes/manifests/kube-controller-manager.yaml
 ```
-<br>
 
-#### Check if Kubelet is runing and show options
+#### Check whether kubelet is running
 
 ```sh
 ps aux | grep kubelet

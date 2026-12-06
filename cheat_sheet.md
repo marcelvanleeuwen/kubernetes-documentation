@@ -1,21 +1,20 @@
 # Kubectl Cheat Sheet
 
-I made a cheat sheet with common Kubernetes commands that I use often. It helps me remember the basics and work more efficiently when managing my homelab.
+These are Kubernetes commands I use in my homelab. I keep this list so I can look them up when needed.
 
-
-- Lists all available contexts
+- List the available contexts.
 ```sh
 kubectl config get-contexts
 ```
-- Switches your active Kubernetes context
+- Switch to another context.
 ```sh
 kubectl config use-context {cluster}
 ```
-- Sets a default namespace
+- Set the default namespace.
 ```sh
 kubectl config set-context $(kubectl config current context) —namespace={namespace}
 ```
-- Creates a single Pod
+- Create a single pod.
 ```sh
 kubectl run nginx —image={image}
 ```
@@ -23,24 +22,24 @@ kubectl run nginx —image={image}
  ```sh
  kubectl create -f {filename.yaml}
  ```
-- Applies the configuration defined in the definition.yaml or creates the resource (if not exists)
+- Apply a YAML file. Create the resource if it does not exist.
 ```sh
 kubectl apply -f {definition.yaml}
 ```
-- Forcibly replaces a Kubernetes resource
+- Delete and recreate a resource with force replace.
 ```sh
 kubectl replace —force -f {definition.yaml}
 ```
-- Simulates creating a Pod and outputs the yaml definition
+- Show the YAML for a pod without creating it.
 ```sh
 kubectl run nginx —image={image} --dry-run=client -o yaml
 ```
-- Simulates creating a Pod  and creates a file with the yaml definition
+- Save the pod YAML to a file without creating the pod.
 ```sh
 kubectl run redis —image={image} --dry-run=client -o yaml > {filename}.yaml
-``` 
+```
 - Create deployment
-```sh       
+```sh
 kubectl create deployment —image={image}
 ```
 - Creates a deployment, 4 replicas, just outputs it, formats the output as yaml
@@ -79,14 +78,14 @@ kubectl get all
 ```sh
 kubectl create -f {filename.yaml}
 ```
-- Updates the number of replicas (temporary, yaml definition is not update)
+- Change the replica count in the cluster. This does not update your local YAML file.
 ```sh
 kubectl scale —replicas={amount} -f {filename.yaml}
 ```
-- Opens the specified ReplicaSet resource in your default text editor (edit is temporary)
+- Open a ReplicaSet in your editor. This changes the cluster resource, not your local YAML file.
 ```sh
 Kubectl edit replicaset {name}
-```q:
+```
 - Run pod and declares port
 ```sh
 kubectl run {podname} --image={image} --port=8080
@@ -95,15 +94,15 @@ kubectl run {podname} --image={image} --port=8080
 ```sh
 kubectl get events
 ```
-- It forwards a port from your local machine to a port on the pod (temporary)
+- Forward a local port to a pod. Keep the command running while you use it.
 ```sh
 kubectl port-forward pod {pod} {port}
 ```
-- It forwards a port from your local machine to a port on the Kubernetes service (temporary)
+- Forward a local port to a Service. Keep the command running while you use it.
 ```sh
 kubectl port-forward service/{service-name} [local-port]:[remote-port]
 ```
-- open an interactive shell inside a pod
+- Open a shell inside a pod.
 ```sh
 kubectl exec -it {pod} -- bash
 kubectl exec -it {pod-name} -c {container-name} -- bash

@@ -1,9 +1,10 @@
-# Reset Kubernetes cluster:
-<br>
-Warning: These commands permanently remove Kubernetes cluster configuration and local workload data from the node.
+# Reset Kubernetes cluster
 
+**Warning:** These commands permanently remove the node's Kubernetes configuration and local workload data.
 
-### Run the following steps on every control-plane and worker node:
+### Reset the nodes
+
+Run these steps on each control-plane and worker node you want to reset:
 
 ```sh
 sudo kubeadm reset -f
@@ -21,7 +22,7 @@ sudo rm -rf /etc/kubernetes
 sudo rm -rf /var/lib/etcd
 ```
 
-Run this command only on control-plane nodes, as etcd data is stored there.
+The command above removes etcd data. Run it only on control-plane nodes, where that data is stored.
 
 ```sh
 sudo rm -rf /var/lib/kubelet
@@ -37,9 +38,8 @@ sudo rm -rf /etc/cni
 ```sh
 sudo rm -rf $HOME/.kube
 ```
-<br>
 
-### Remove CNI network interfaces:
+### Remove the CNI network interfaces
 
 ```sh
 sudo ip link delete cni0 2>/dev/null
@@ -52,11 +52,10 @@ sudo ip link delete flannel.1 2>/dev/null
 ```sh
 sudo ip link delete kube-ipvs0 2>/dev/null
 ```
-<br>
 
-### Clean iptables:<br>
+### Clear iptables rules
 
-Warning: The following commands remove all iptables rules on the node, including rules unrelated to Kubernetes.
+**Warning:** These commands remove all iptables rules on the node, including rules used by other services.
 
 ```sh
 sudo iptables -F
@@ -73,9 +72,8 @@ sudo iptables -t mangle -F
 ```sh
 sudo iptables -X
 ```
-<br>
 
-### Reboot each node:
+### Reboot each node
 
 ```sh
 sudo reboot

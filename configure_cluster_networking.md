@@ -12,7 +12,7 @@ kubectl config current-context
 
 The cluster must use `10.244.0.0/16` as its pod network for the Flannel manifest below. If you chose another range, change the network in the manifest before applying it. The pod network must not overlap with your LAN.
 
-Install only one pod network plugin. This guide assumes no other CNI is installed. The nodes need the `br_netfilter` module, the required CNI binaries, and firewall rules that allow the Flannel backend traffic. The installation guide covers the node preparation.
+Use this guide on a cluster without an existing pod network plugin (CNI). Install only one. The nodes need the `br_netfilter` module, the required CNI binaries, and firewall rules that allow the Flannel backend traffic. The installation guide covers the node preparation.
 
 ## Install the Flannel CNI plugin
 
@@ -151,7 +151,7 @@ kubectl expose deployment nginx --type=LoadBalancer --port=80
 kubectl get service nginx --watch
 ```
 
-Wait until EXTERNAL-IP shows an address from `lan-pool`, then stop watching with Ctrl+C. Open `http://EXTERNAL-IP` in your browser, replacing EXTERNAL-IP with the assigned address. This checks that the service is reachable, not just that an address was assigned.
+Wait until EXTERNAL-IP shows an address from `lan-pool`, then stop watching with Ctrl+C. Open `http://EXTERNAL-IP` in your browser, replacing EXTERNAL-IP with the assigned address. Opening the page checks whether you can reach the service.
 
 Remove the test resources afterwards:
 
