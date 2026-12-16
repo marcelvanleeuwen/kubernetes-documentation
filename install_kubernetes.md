@@ -119,6 +119,22 @@ containerd config default | sudo tee /etc/containerd/config.toml > /dev/null
 sudo sed -i 's/SystemdCgroup = false/SystemdCgroup = true/' /etc/containerd/config.toml
 ```
 
+Kubernetes uses the CRI plugin to communicate with containerd. Make sure this plugin is enabled.
+
+Check the disabled plugins:
+
+```sh
+sudo containerd config dump | grep disabled_plugins
+```
+
+If `cri` appears in the list, remove only that entry from `disabled_plugins` in `/etc/containerd/config.toml`:
+
+```sh
+sudo nano /etc/containerd/config.toml
+```
+
+Keep any other entries. Restart containerd using the commands below.
+
 Enable and restart containerd, then check the settings.
 
 ```sh
@@ -132,7 +148,7 @@ sudo containerd config dump | grep SystemdCgroup
 
 ### Add Kubernetes repository:
 
-This guide uses Kubernetes v1.37. For another minor version, change the version in the repository URLs below.
+This guide uses Kubernetes v1.38. For another minor version, change the version in the repository URLs below.
 
 ```sh
 sudo apt-get install -y ca-certificates curl gpg
@@ -141,10 +157,10 @@ sudo apt-get install -y ca-certificates curl gpg
 sudo mkdir -p -m 755 /etc/apt/keyrings
 ```
 ```sh
-curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.37/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.38/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
 ```
 ```sh
-echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.37/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
+echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.38/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
 ```
 
 Check that the repository was added:
@@ -153,7 +169,7 @@ Check that the repository was added:
 cat /etc/apt/sources.list.d/kubernetes.list
 ```
 
-*example: deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.37/deb/ /*
+*example: deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.38/deb/ /*
 
 Update the package index.
 
