@@ -242,3 +242,10 @@ On the control-plane node or your management computer, check that the worker joi
 ```sh
 kubectl get nodes
 ```
+
+## References
+
+- [Installing kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/)
+- [Creating a cluster with kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/)
+- [Container runtimes](https://kubernetes.io/docs/setup/production-environment/container-runtimes/)
+- [Flannel installation](https://github.com/flannel-io/flannel#deploying-flannel-manually)

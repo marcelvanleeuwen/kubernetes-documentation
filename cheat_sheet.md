@@ -12,11 +12,11 @@ kubectl config use-context {cluster}
 ```
 - Set the default namespace.
 ```sh
-kubectl config set-context $(kubectl config current context) —namespace={namespace}
+kubectl config set-context $(kubectl config current-context) --namespace={namespace}
 ```
 - Create a single pod.
 ```sh
-kubectl run nginx —image={image}
+kubectl run nginx --image={image}
 ```
  - Creates a kubernetes resource from a yaml file
  ```sh
@@ -28,39 +28,42 @@ kubectl apply -f {definition.yaml}
 ```
 - Delete and recreate a resource with force replace.
 ```sh
-kubectl replace —force -f {definition.yaml}
+kubectl replace --force -f {definition.yaml}
 ```
 - Show the YAML for a pod without creating it.
 ```sh
-kubectl run nginx —image={image} --dry-run=client -o yaml
+kubectl run nginx --image={image} --dry-run=client -o yaml
 ```
 - Save the pod YAML to a file without creating the pod.
 ```sh
-kubectl run redis —image={image} --dry-run=client -o yaml > {filename}.yaml
+kubectl run redis --image={image} --dry-run=client -o yaml > {filename}.yaml
 ```
 - Create deployment
 ```sh
-kubectl create deployment —image={image}
+kubectl create deployment {name} --image={image}
 ```
 - Creates a deployment, 4 replicas, just outputs it, formats the output as yaml
 ```sh
-kubectl create deployment —image={image} --dry-run=client -o yaml
+kubectl create deployment {name} --image={image} --replicas=4 --dry-run=client -o yaml
 ```
  - Creates a deployment, 4 replicas, just outputs it, formats the output as YAML, saves the yaml
  ```sh
- kubectl create deployment —-image={image} --replicas=4 --dry-run=client -o yaml > {filename}.yaml
+ kubectl create deployment {name} --image={image} --replicas=4 --dry-run=client -o yaml > {filename}.yaml
  ```
  - Delete pod, replicaset, service, deployment
  ```sh
- kubectl delete pod, replicaset, service, deployment
+ kubectl delete pod {name}
+ kubectl delete replicaset {name}
+ kubectl delete service {name}
+ kubectl delete deployment {name}
  ```
 - Show pod, deployment, service, replicaset
 ```sh
- kubectl get pods, deployment, service, replicaset
+ kubectl get pods,deployments,services,replicasets
 ```
 - Get all pods from all namespaces
 ```sh
-kubectl get pods —all-namespaces
+kubectl get pods --all-namespaces
 ```
 - Continuously monitor changes
 ```sh
@@ -80,11 +83,11 @@ kubectl create -f {filename.yaml}
 ```
 - Change the replica count in the cluster. This does not update your local YAML file.
 ```sh
-kubectl scale —replicas={amount} -f {filename.yaml}
+kubectl scale --replicas={amount} -f {filename.yaml}
 ```
 - Open a ReplicaSet in your editor. This changes the cluster resource, not your local YAML file.
 ```sh
-Kubectl edit replicaset {name}
+kubectl edit replicaset {name}
 ```
 - Run pod and declares port
 ```sh
@@ -96,7 +99,7 @@ kubectl get events
 ```
 - Forward a local port to a pod. Keep the command running while you use it.
 ```sh
-kubectl port-forward pod {pod} {port}
+kubectl port-forward pod/{pod} {port}
 ```
 - Forward a local port to a Service. Keep the command running while you use it.
 ```sh

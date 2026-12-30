@@ -6,7 +6,7 @@ Copy the Kubernetes config from your server to your Mac, then check that kubectl
 
 You need:
 - kubectl installed on your Mac.
-- SSH access to the server. This example uses `192.168.8.201`.
+- SSH access to the server. This example uses `SERVER_IP`.
 - A working `~/.kube/config` file in the server user's home folder.
 
 ## Create the local folder
@@ -22,7 +22,7 @@ mkdir -p ~/.kube
 Copy the file from the server to your Mac. Replace the username and IP address with your own:
 
 ```sh
-scp sysopmarcel@192.168.8.201:~/.kube/config ~/.kube/config
+scp USER@SERVER_IP:~/.kube/config ~/.kube/config
 ```
 
 ## Set file permissions

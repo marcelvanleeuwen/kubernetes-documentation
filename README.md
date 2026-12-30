@@ -7,13 +7,15 @@ Currently, I'm focusing on learning Kubernetes. A homelab is a great place to bu
 
 [Install Kubernetes bare metal](install_kubernetes.md)
 
+[Install the cluster with a script](install_with_script.md)
+
 [Configure cluster networking](configure_cluster_networking.md)
 
 [Install kubectl on management machine](install_kubectl_on_management_machine.md)
 
 [Configure Kubernetes Access on macOS](configure_k8s_access.md)
 
-[Install Argo CD](install_argo_cd.md)
+[Install and Configure FluxCD](install_flux.md)
 
 [Reset cluster](reset_cluster.md)
 
